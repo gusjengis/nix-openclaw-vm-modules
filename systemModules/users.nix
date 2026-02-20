@@ -4,11 +4,8 @@
   ...
 }:
 
-let
-  sharedKeyPath = "/home/gusjengis/.config/secrets/ssh/shared_ed25519.pub";
-in
 {
-  # Define a user account. Don't forget to set a password with ‘passwd’.
+  # Define a user account.
   users.users.OpenClaw = {
     isNormalUser = true;
     description = "OpenClaw";
@@ -19,8 +16,5 @@ in
       "docker"
     ];
     packages = with pkgs; [ home-manager ];
-    # openssh.authorizedKeys.keys = lib.optionals (builtins.pathExists sharedKeyPath) [
-    #   (lib.strings.removeSuffix "\n" (builtins.readFile sharedKeyPath))
-    # ];
   };
 }
